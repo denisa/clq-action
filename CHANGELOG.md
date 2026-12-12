@@ -18,6 +18,12 @@ Categories, defined in [changemap.json](.github/clq/changemap.json):
   - `Fixed` for any bugfixes.
   - `Security` in case of vulnerabilities.
 
+## [1.5.3] - 2026-12-12
+
+### Fixed
+
+- Bump `denisa/clq` from 1.8.28 to 1.9.1
+
 ## [1.5.2] - 2026-11-15
 
 ### Fixed
