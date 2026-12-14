@@ -33,7 +33,7 @@ clq:
 		--pull always \
 		--volume $(CURDIR)/CHANGELOG.md:/home/CHANGELOG.md:ro \
 		--volume $(CURDIR)/.github/clq/changemap.json:/home/changemap.json:ro \
-		denisa/clq:1.9.1 -changeMap /home/changemap.json /home/CHANGELOG.md
+		denisa/clq:1.10.0 -changeMap /home/changemap.json /home/CHANGELOG.md
 
 .PHONY: shellcheck
 shellcheck:

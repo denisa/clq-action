@@ -2,19 +2,19 @@
 
 [ "${RUNNER_DEBUG}" == 1 ] && set -xv
 
-set -eu
+set -e
 
 clq() {
   volumes=("-v" "${changeLog}:/home/CHANGELOG.md:ro")
   if [ -n "${mode}" ]; then
-    set -- "${mode}" "$@"
+    set -- "${mode}"  "${releaseWithUnsupported}" "$@"
   fi
   if [ -n "${changeMap}" ]; then
     set -- "-changeMap" "/home/changemap.json" "$@"
     volumes+=("-v" "${changeMap}:/home/changemap.json:ro")
   fi
 
-  docker run "${volumes[@]}" --rm "${DOCKER_PROXY}denisa/clq:1.9.1" "$@" /home/CHANGELOG.md
+  docker run "${volumes[@]}" --rm "${DOCKER_PROXY}denisa/clq:1.10.0" "$@" /home/CHANGELOG.md
 }
 
 mode="${1}"
@@ -31,6 +31,22 @@ case "${mode}" in
     exit 1
     ;;
 esac
+
+releaseWithUnsupported="${1}"
+shift
+case "${releaseWithUnsupported}" in
+  true)
+    releaseWithUnsupported='-releaseWithUnreleased'
+    ;;
+  false)
+    releaseWithUnsupported='-releaseWithoutUnreleased'
+    ;;
+  *)
+    echo "::error::releaseWithUnsupported ${releaseWithUnsupported} undefined, must be one of (true|false)"
+    exit 1
+    ;;
+esac
+[ -z "${mode}" ] && releaseWithUnsupported=''
 
 changeLog=$(realpath "${1}")
 shift
