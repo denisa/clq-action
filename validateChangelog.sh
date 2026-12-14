@@ -7,7 +7,7 @@ set -e
 clq() {
   volumes=("-v" "${changeLog}:/home/CHANGELOG.md:ro")
   if [ -n "${mode}" ]; then
-    set -- "${mode}"  "${releaseWithUnsupported}" "$@"
+    set -- "${mode}"  "${releaseWithUnreleased}" "$@"
   fi
   if [ -n "${changeMap}" ]; then
     set -- "-changeMap" "/home/changemap.json" "$@"
@@ -32,21 +32,21 @@ case "${mode}" in
     ;;
 esac
 
-releaseWithUnsupported="${1}"
+releaseWithUnreleased="${1}"
 shift
-case "${releaseWithUnsupported}" in
+case "${releaseWithUnreleased}" in
   true)
-    releaseWithUnsupported='-releaseWithUnreleased'
+    releaseWithUnreleased='-releaseWithUnreleased'
     ;;
   false)
-    releaseWithUnsupported='-releaseWithoutUnreleased'
+    releaseWithUnreleased='-releaseWithoutUnreleased'
     ;;
   *)
-    echo "::error::releaseWithUnsupported ${releaseWithUnsupported} undefined, must be one of (true|false)"
+    echo "::error::releaseWithUnreleased ${releaseWithUnreleased} undefined, must be one of (true|false)"
     exit 1
     ;;
 esac
-[ -z "${mode}" ] && releaseWithUnsupported=''
+[ -z "${mode}" ] && releaseWithUnreleased=''
 
 changeLog=$(realpath "${1}")
 shift

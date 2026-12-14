@@ -42,7 +42,7 @@ The validation mode, one of `feature` or `release`. Default to `release`.
 The `feature` mode validates the syntax and the release ordering; the `release` mode
 further enforces that the top-most entry has a release version.
 
-### `releaseWithUnsupported`:
+### `releaseWithUnreleased`:
 
 Used only when `mode` is `release`, it allows the top-most entry to be `Unreleased`. This is useful to let the `main`
 build set the release version and date.

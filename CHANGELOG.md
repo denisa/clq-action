@@ -22,7 +22,7 @@ Categories, defined in [changemap.json](.github/clq/changemap.json):
 
 ### Added
 
-- Bump `denisa/clq` from 1.8.28 to 1.10.0 and support the `releaseWithUnsupported` option.
+- Bump `denisa/clq` from 1.8.28 to 1.10.0 and support the `releaseWithUnreleased` option.
 
 ## [1.5.3] - 2026-12-12
 

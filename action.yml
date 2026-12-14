@@ -21,7 +21,7 @@ inputs:
     description: 'validation mode for the changelog, one of "release" or "feature"'
     required: false
     default: 'release'
-  releaseWithUnsupported:
+  releaseWithUnreleased:
     description: 'If true and in a release mode, clq will not fail if the first release is `Unreleased`'
     required: false
     default: 'false'
@@ -49,7 +49,7 @@ runs:
   using: 'composite'
   steps:
     - id: clq
-      run: ${{ github.action_path }}/validateChangelog.sh ${{ inputs.mode }} ${{ inputs.releaseWithUnsupported }} ${{ inputs.changelog }} ${{ inputs.changeMap }}
+      run: ${{ github.action_path }}/validateChangelog.sh ${{ inputs.mode }} ${{ inputs.releaseWithUnreleased }} ${{ inputs.changelog }} ${{ inputs.changeMap }}
       shell: bash
       env:
         DOCKER_PROXY: ${{ inputs.dockerProxy }}
