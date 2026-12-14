@@ -18,6 +18,8 @@ Categories, defined in [changemap.json](.github/clq/changemap.json):
   - `Fixed` for any bugfixes.
   - `Security` in case of vulnerabilities.
 
+## [Unrelease]
+
 ## [1.6.0] - 2026-12-13
 
 ### Added

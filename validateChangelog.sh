@@ -67,6 +67,14 @@ else
 fi
 
 release_version="$(clq -query 'releases[0].version')"
+
+if [ "${releaseWithUnreleased}" == '-releaseWithUnreleased' ] && [ "${release_version}" == 'Unreleased' ]; then
+  release_version="$(clq -nextVersion)"
+  sed -i.bak "s/## \[Unreleased\]/## [${release_version}] - $(date -Idate)/" ${changeLog}
+  rm ${changeLog}.bak
+  git commit -m "Set release ${release_version}" ${changeLog}
+fi
+
 release_tag="v${release_version}"
 
 release_name="$(clq -query 'releases[0].label')"
